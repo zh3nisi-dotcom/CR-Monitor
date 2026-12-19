@@ -44,6 +44,44 @@ class MainActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val crash = App.takeCrash(this)
+        if (crash != null) { showCrash(crash) { start(savedInstanceState) }; return }
+        start(savedInstanceState)
+    }
+
+    /** Shows a saved crash report so it can be copied and sent to the developer. */
+    private fun showCrash(text: String, onContinue: (() -> Unit)?) {
+        val sv = ScrollView(this)
+        val col = Ui.col(this, 12)
+        col.setPadding(Ui.dp(this, 16), Ui.dp(this, 20), Ui.dp(this, 16), Ui.dp(this, 24))
+        col.addView(Ui.title(this, "CR Monitor — error / ошибка", 18f))
+        col.addView(Ui.text(this, "The app crashed last time. Copy this text and send it to the developer.\nПриложение упало. Скопируйте текст и отправьте разработчику.", 13.5f, Ui.MUTED))
+        val r = Ui.row(this, 10)
+        r.addView(Ui.button(this, "Copy / Копировать") {
+            (getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager)
+                .setPrimaryClip(android.content.ClipData.newPlainText("crash", text))
+            toast("OK")
+        })
+        if (onContinue != null) r.addView(Ui.button(this, "Continue / Продолжить", false) { onContinue() })
+        col.addView(r)
+        val t = Ui.text(this, text, 12f, Ui.TEXT)
+        t.setTextIsSelectable(true)
+        t.typeface = android.graphics.Typeface.MONOSPACE
+        col.addView(t)
+        sv.addView(col)
+        setContentView(sv)
+    }
+
+    private fun start(savedInstanceState: Bundle?) {
+        try {
+            startUi(savedInstanceState)
+        } catch (e: Throwable) {
+            App.saveCrash(this, e, "MainActivity.start")
+            showCrash(App.takeCrash(this) ?: e.toString(), null)
+        }
+    }
+
+    private fun startUi(savedInstanceState: Bundle?) {
         tab = savedInstanceState?.getInt("tab") ?: 0
         val root = Ui.col(this)
         content = FrameLayout(this)
@@ -54,8 +92,7 @@ class MainActivity : BaseActivity() {
         setContentView(root)
         tq.country = Store.tCountry(this)
         pq.country = ""
-        Monitor.ensureChannel(this)
-        Monitor.schedule(this)
+        try { Monitor.ensureChannel(this); Monitor.schedule(this) } catch (e: Throwable) { App.saveCrash(this, e, "Monitor.schedule (non-fatal)") }
         showTab(tab)
         handleShared(intent?.getStringExtra(android.content.Intent.EXTRA_TEXT))
     }
@@ -79,7 +116,7 @@ class MainActivity : BaseActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (tab == 1 || tab == 2) showTab(tab)
+        if (::content.isInitialized && (tab == 1 || tab == 2)) showTab(tab)
     }
 
     private fun showTab(i: Int) {

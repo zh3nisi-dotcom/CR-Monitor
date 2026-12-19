@@ -19,7 +19,7 @@ open class BaseActivity : Activity() {
     companion object {
         val pool: ExecutorService = Executors.newFixedThreadPool(3)
         val client = CrClient()
-        const val VERSION = "1.0.0"
+        const val VERSION = "1.0.1"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
