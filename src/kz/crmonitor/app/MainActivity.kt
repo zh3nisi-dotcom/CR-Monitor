@@ -515,11 +515,22 @@ class MainActivity : BaseActivity() {
                 if (f.info.isNotBlank()) { if (isNotEmpty()) append(" · "); append(f.info) }
             }
             if (status.isNotBlank()) card.addView(Ui.text(this, status, 13f, Ui.MUTED))
+            nextRoundLine(f.tnr)?.let { card.addView(it) }
             Ui.clickable(card, this)
             card.setOnClickListener { openTournament(client.pageUrl(f.tnr, 0)) }
             col.addView(card)
         }
         return sv
+    }
+
+    /** "Next: round 5 · Sat 27.12 · 10:00" from the cached playing schedule. */
+    private fun nextRoundLine(tnr: Long): View? {
+        val r = Monitor.nextRound(this, tnr) ?: return null
+        val day = try {
+            val d = java.time.LocalDate.parse(r.date)
+            java.time.format.DateTimeFormatter.ofPattern("EEE dd.MM", Locale(if (L.lang == "kk") "kk" else L.lang)).format(d)
+        } catch (e: Exception) { r.date }
+        return Ui.text(this, L.f("next_round", r.round, listOf(day, r.time).filter { it.isNotBlank() }.joinToString(" · ")), 12.5f, Ui.ACCENT)
     }
 
     private fun refreshFavorites() {
@@ -547,6 +558,7 @@ class MainActivity : BaseActivity() {
             top.addView(del)
             card.addView(top)
             card.addView(Ui.text(this, p.tournament, 13f, Ui.BLUE))
+            nextRoundLine(p.tnr)?.let { card.addView(it) }
             val last = p.games.keys.maxOrNull()
             if (last != null) {
                 val g = p.games[last]!!

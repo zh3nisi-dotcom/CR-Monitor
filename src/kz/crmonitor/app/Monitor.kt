@@ -46,6 +46,39 @@ object Monitor {
         js.schedule(job)
     }
 
+    private const val DAY = 24 * 3600_000L
+
+    /** The tournament's playing schedule, fetched at most once a day. Null if the site gives no dates. */
+    fun schedule(c: Context, client: CrClient, tnr: Long, keep: Set<Long>): Store.Sched? {
+        val cached = Store.schedule(c, tnr)
+        if (cached != null && System.currentTimeMillis() - cached.at < DAY) return cached.takeIf { it.rounds.isNotEmpty() }
+        return try {
+            val p = client.page(client.pageUrl(tnr, 14))
+            val rounds = kz.crmonitor.core.Cr.parseSchedule(p)
+            val rows = p.tables.flatMap { it.sections }.filter { s -> s.header.any { it.equals("Date", true) } }.sumOf { it.rows.size }
+            val s = Store.Sched(rounds, rows > rounds.size, System.currentTimeMillis())
+            Store.setSchedule(c, tnr, s, keep)
+            s.takeIf { rounds.isNotEmpty() }
+        } catch (e: Exception) { cached?.takeIf { it.rounds.isNotEmpty() } }
+    }
+
+    private fun today(): java.time.LocalDate = java.time.LocalDate.now()
+
+    /**
+     * Whether a tournament is worth checking today: the day before a round day (pairings are often
+     * published the evening before), the round day itself and the day after (late results).
+     * Without a schedule, or once its dated rounds are over while some rounds have no date, always.
+     */
+    fun activeToday(s: Store.Sched?, day: java.time.LocalDate = today()): Boolean =
+        s == null || kz.crmonitor.core.Cr.activeOn(s.rounds, s.undated, day)
+
+    /** The next scheduled round from today on, if the schedule is known. */
+    fun nextRound(c: Context, tnr: Long): kz.crmonitor.core.ScheduledRound? {
+        val s = Store.schedule(c, tnr) ?: return null
+        val t = today().toString()
+        return s.rounds.firstOrNull { it.date >= t }
+    }
+
     /** Games on a player card: round → opponent, result, colour. */
     fun playerGames(p: CrPage): Map<Int, SeenGame> {
         val out = LinkedHashMap<Int, SeenGame>()
@@ -84,18 +117,27 @@ object Monitor {
         Intent(c, TournamentActivity::class.java).putExtra("url", url).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
     /** Runs one check. Returns the number of new events found. Blocking. */
-    fun check(c: Context, notify: Boolean): Int = synchronized(runLock) {
+    /**
+     * Runs one check. With [bySchedule] (the background job) tournaments with no round today,
+     * yesterday or tomorrow are skipped; a manual check looks at everything.
+     */
+    fun check(c: Context, notify: Boolean, bySchedule: Boolean = false): Int = synchronized(runLock) {
         L.lang = Store.lang(c)
         ensureChannel(c)
         val client = CrClient(BaseActivity.userAgent())
         client.minGapMs = 1500
         var events = 0
 
+        val keep = (Store.favorites(c).map { it.tnr } + Store.followed(c).map { it.tnr }).toSet()
+        val active = HashMap<Long, Boolean>()
+        fun isActive(tnr: Long): Boolean = active.getOrPut(tnr) { activeToday(schedule(c, client, tnr, keep)) }
+
         // favorites: new round pairings
         val wantPairings = Store.nPairings(c)
         for (f in Store.favorites(c)) {
             if (!f.notify) continue
             if (f.total > 0 && f.lastRound >= f.total) continue
+            if (!isActive(f.tnr) && bySchedule) continue
             try {
                 val p = client.page(client.pageUrl(f.tnr, 0))
                 if (p.notFound) continue
@@ -116,6 +158,7 @@ object Monitor {
         var changed = false
         for (fp in players) {
             if (fp.done) continue
+            if (!isActive(fp.tnr) && bySchedule) continue
             try {
                 val p = client.page(client.pageUrl(fp.tnr, 9, snr = fp.snr))
                 if (p.notFound) continue
@@ -165,7 +208,7 @@ object Monitor {
 class MonitorJob : JobService() {
     override fun onStartJob(params: JobParameters?): Boolean {
         Thread {
-            try { Monitor.check(applicationContext, notify = true) } catch (e: Throwable) { }
+            try { Monitor.check(applicationContext, notify = true, bySchedule = true) } catch (e: Throwable) { }
             jobFinished(params, false)
         }.start()
         return true

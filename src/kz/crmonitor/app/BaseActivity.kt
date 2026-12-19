@@ -19,7 +19,7 @@ open class BaseActivity : Activity() {
     companion object {
         val pool: ExecutorService = Executors.newFixedThreadPool(3)
         val client = CrClient(userAgent())
-        const val VERSION = "1.1.0"
+        const val VERSION = "1.1.1"
         const val AUTHOR = "Zhenis Talgatuly"
         const val EMAIL = "zh3nisi@gmail.com"
         const val REPO = "https://github.com/zh3nisi-dotcom/cr-monitor"

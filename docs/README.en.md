@@ -28,6 +28,7 @@ In long lists, at the top under the tournament name, there is a word search (nam
 
 - ☆ adds a tournament to **Favorites**; 🔔 on its card turns on alerts for **new round pairings**.
 - "Follow" on a player card adds the player to **My players**: you get alerts for each **pairing** (opponent and colour) and **result**.
+- **The playing schedule is taken into account.** Background checks read the tournament's "Playing schedule" page (once a day) and check a tournament only the day before a round day, on that day and the day after. For a "Saturday, Sunday and the next Saturday" event, checks run Fri–Mon and again Fri–Sun, and the weekdays in between cost no requests and no battery. A tournament with no dates in its schedule is checked as usual. "Check now" checks everything at once. Favorites and My players show the next round with its date and time.
 - **Settings** has the check interval (60–360 min; no more than once an hour, to keep the load on the site low), a switch for each alert type and "Check now". Checks run through Android's job scheduler, so times may drift to save battery. **Alerts are not guaranteed** — check the schedule yourself before a round.
 
 ## Install
@@ -38,10 +39,10 @@ You can verify the APK by its signing-key fingerprint (SHA-256), the same for ev
 
 `1A:9F:63:C5:6D:37:EE:0C:9C:52:DF:B1:C7:4E:46:5C:78:72:B4:F3:15:67:8E:94:BA:82:8E:27:88:EB:6B:57`
 
-Command: `apksigner verify --print-certs ChessPing-v1.1.0.apk`
+Command: `apksigner verify --print-certs ChessPing-v1.1.1.apk`
 
 
-Download `releases/ChessPing-v1.1.0.apk` to the phone and open it (allow installs from that source). Android 8.0 or newer. Updates are signed with the same key and install over the old version.
+Download `releases/ChessPing-v1.1.1.apk` to the phone and open it (allow installs from that source). Android 8.0 or newer. Updates are signed with the same key and install over the old version.
 
 ## How it works
 

@@ -195,6 +195,47 @@ object Cr {
         return CrPage(url, tnrOf(url), title, updated, heading, subheading, nav, info, tables, keyValues, detailsHidden, notFound)
     }
 
+    // ---------------------------------------------------------------- schedule
+
+    private val YMD = Regex("(\\d{4})[/.-](\\d{1,2})[/.-](\\d{1,2})")
+    private val DMY = Regex("(\\d{1,2})[./-](\\d{1,2})[./-](\\d{4})")
+
+    /** A date in yyyy/mm/dd, yyyy-mm-dd or dd.mm.yyyy form as yyyy-MM-dd, or null. */
+    fun normDate(s: String): String? {
+        YMD.find(s)?.let { m -> val (y, mo, d) = m.destructured; return "%s-%02d-%02d".format(y, mo.toInt(), d.toInt()) }
+        DMY.find(s)?.let { m -> val (d, mo, y) = m.destructured; return "%s-%02d-%02d".format(y, mo.toInt(), d.toInt()) }
+        return null
+    }
+
+    /** Rounds with dates from a "Playing schedule" page (art=14). Empty when the organizer gave no dates. */
+    fun parseSchedule(p: CrPage): List<ScheduledRound> {
+        val out = ArrayList<ScheduledRound>()
+        for (t in p.tables) for (s in t.sections) {
+            val h = s.header.map { it.lowercase() }
+            val iR = h.indexOfFirst { it == "round" || it == "rd." }
+            val iD = h.indexOf("date")
+            if (iR < 0 || iD < 0) continue
+            val iT = h.indexOf("time")
+            for (r in s.rows) {
+                val rd = r.text(iR).filter { it.isDigit() }.toIntOrNull() ?: continue
+                val d = normDate(r.text(iD)) ?: continue
+                out.add(ScheduledRound(rd, d, if (iT >= 0) r.text(iT) else ""))
+            }
+        }
+        return out.sortedBy { it.round }
+    }
+
+    /**
+     * Whether a tournament is worth checking on [day]: the day before a round day, the round day and
+     * the day after. With no dates at all, or when dated rounds are over but some rounds had no date: always.
+     */
+    fun activeOn(rounds: List<ScheduledRound>, undated: Boolean, day: java.time.LocalDate): Boolean {
+        val days = rounds.mapNotNull { runCatching { java.time.LocalDate.parse(it.date) }.getOrNull() }.toSet()
+        if (days.isEmpty()) return true
+        if (days.any { d -> !day.isBefore(d.minusDays(1)) && !day.isAfter(d.plusDays(1)) }) return true
+        return undated && day.isAfter(days.max())
+    }
+
     // ---------------------------------------------------------------- forms
 
     data class Form(val action: String, val fields: LinkedHashMap<String, String>, val textInputs: List<El>, val root: El)

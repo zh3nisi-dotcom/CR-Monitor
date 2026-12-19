@@ -74,6 +74,9 @@ data class CrPage(
     val isTeam: Boolean get() = nav.any { it.label.equals("Team pairings", true) } || nav.any { g -> g.links.any { it.text.startsWith("Team-", true) } } || heading.startsWith("Team", true)
 }
 
+/** One row of the "Playing schedule" page: date as yyyy-MM-dd, time as written by the organizer. */
+data class ScheduledRound(val round: Int, val date: String, val time: String)
+
 data class TournamentHit(
     val tnr: Long, val name: String, val fed: String, val lastUpdate: String, val from: String, val to: String,
     val director: String, val organizer: String, val chiefArbiter: String, val deputyArbiter: String,

@@ -15,6 +15,8 @@ One shared list of terms. Interface strings and docs translate terms only from t
 | Standings | Таблица (турнирная) | Кесте (турнир кестесі) | ⚠️ |
 | Start list | Стартовый список | Бастапқы тізім | ⚠️ |
 | Crosstable | Кросс-таблица | Айқас кесте | ⚠️ |
+| Playing schedule | Расписание туров | Турлар кестесі | ⚠️ |
+| Next round | Следующий тур | Келесі тур | ⚠️ |
 | Board | Доска | Тақта | ✅ |
 | Team match | Матч команд | Командалар кездесуі | ⚠️ |
 | Bye / not paired | Без пары | Жұпсыз | ⚠️ |

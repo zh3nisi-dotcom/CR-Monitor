@@ -105,9 +105,9 @@ object L {
         "links" to arrayOf("Links", "Ссылки", "Сілтемелер"),
         "s_lang" to arrayOf("Language", "Язык", "Тіл"),
         "s_bg" to arrayOf("Background checks", "Фоновая проверка", "Фондық тексеру"),
-        "s_bg_hint" to arrayOf("Checks favorite tournaments (with 🔔 on) and your players, then notifies you.",
-            "Проверяет избранные турниры (с включённым 🔔) и ваших игроков, затем присылает уведомления.",
-            "Таңдаулы турнирлерді (🔔 қосулы) және ойыншыларыңызды тексеріп, хабарлама жібереді."),
+        "s_bg_hint" to arrayOf("Checks favorite tournaments (with 🔔 on) and your players, then notifies you. It follows each tournament's playing schedule: checks run the day before a round day, on the day and the day after; on other days only the schedule is refreshed, once a day. \"Check now\" always checks everything.",
+            "Проверяет избранные турниры (с включённым 🔔) и ваших игроков, затем присылает уведомления. Учитывает расписание каждого турнира: проверяет накануне дня тура, в сам день и на следующий; в остальные дни только раз в сутки обновляет расписание. «Проверить сейчас» проверяет всё.",
+            "Таңдаулы турнирлерді (🔔 қосулы) және ойыншыларыңызды тексеріп, хабарлама жібереді. Әр турнирдің ойын кестесін ескереді: тур күнінің алдында, сол күні және келесі күні тексереді; басқа күндері тәулігіне бір рет тек кестені жаңартады. «Қазір тексеру» бәрін тексереді."),
         "s_interval" to arrayOf("Check every", "Проверять каждые", "Тексеру жиілігі"),
         "min" to arrayOf("%d min", "%d мин", "%d мин"),
         "s_n_pair" to arrayOf("New round pairings", "Новая жеребьёвка тура", "Турдың жаңа жеребесі"),
@@ -162,6 +162,7 @@ object L {
         "upd_hint" to arrayOf("Download updates only from the GitHub page of the app: copies from elsewhere may be modified.",
             "Скачивайте обновления только со страницы приложения на GitHub: копии из других мест могут быть изменены.",
             "Жаңартуларды тек қолданбаның GitHub бетінен жүктеңіз: басқа жерден алынған көшірмелер өзгертілген болуы мүмкін."),
+        "next_round" to arrayOf("Next: round %1\$d · %2\$s", "Следующий: тур %1\$d · %2\$s", "Келесі: %1\$d-тур · %2\$s"),
         "copied" to arrayOf("Link copied", "Ссылка скопирована", "Сілтеме көшірілді")
     )
 

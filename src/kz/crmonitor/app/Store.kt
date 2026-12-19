@@ -78,6 +78,25 @@ object Store {
         p(c).edit().putInt("nid", if (n > 100000) 100 else n).apply(); n
     }
 
+    // ---------------- playing schedules (cache per tournament)
+    class Sched(val rounds: List<kz.crmonitor.core.ScheduledRound>, val undated: Boolean, val at: Long)
+
+    fun schedule(c: Context, tnr: Long): Sched? = synchronized(lock) {
+        val o = JSONObject(p(c).getString("sched", "{}")).optJSONObject(tnr.toString()) ?: return null
+        val a = o.optJSONArray("r") ?: JSONArray()
+        val rounds = (0 until a.length()).map { val x = a.getJSONArray(it); kz.crmonitor.core.ScheduledRound(x.getInt(0), x.getString(1), x.optString(2)) }
+        Sched(rounds, o.optBoolean("u"), o.optLong("at"))
+    }
+
+    fun setSchedule(c: Context, tnr: Long, s: Sched, keep: Set<Long>) = synchronized(lock) {
+        val all = JSONObject(p(c).getString("sched", "{}"))
+        val out = JSONObject()
+        for (k in all.keys()) if (k.toLongOrNull() in keep) out.put(k, all.get(k))
+        val a = JSONArray(); s.rounds.forEach { a.put(JSONArray().put(it.round).put(it.date).put(it.time)) }
+        out.put(tnr.toString(), JSONObject().put("r", a).put("u", s.undated).put("at", s.at))
+        p(c).edit().putString("sched", out.toString()).apply()
+    }
+
     // ---------------- favorites
     fun favorites(c: Context): MutableList<Fav> = synchronized(lock) {
         val a = JSONArray(p(c).getString("favs", "[]"))
