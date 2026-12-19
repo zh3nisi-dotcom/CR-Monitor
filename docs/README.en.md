@@ -32,7 +32,7 @@ The views are built from the site's own navigation, so everything the organizer 
 
 ## Install
 
-Download `releases/CR-Monitor-v1.0.0.apk` to the phone and open it (allow installs from that source). Android 8.0 or newer. Updates are signed with the same key and install over the old version.
+Download `releases/CR-Monitor-v1.0.2.apk` to the phone and open it (allow installs from that source). Android 8.0 or newer. Updates are signed with the same key and install over the old version.
 
 ## How it works
 
