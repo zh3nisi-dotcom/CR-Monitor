@@ -1,0 +1,43 @@
+# CR Monitor — chess-results.com tournaments on Android
+
+[English](README.en.md) · [Русский](README.ru.md) · [Қазақша](README.kk.md) · [Glossary](GLOSSARY.md)
+
+An app for following tournaments on [chess-results.com](https://chess-results.com): search, round pairings and results, standings, following players, and background notifications. The interface is in English (default), Russian and Kazakh.
+
+## Search
+
+- **Tournaments** — by name, country, city, chief arbiter, arbiter, organizer, director, time control, system and period. "Filter results" also narrows what was found by a word (a club name, for example).
+- **Players** — by last name, first name, FIDE ID, country and club. Results are grouped per player with their tournaments and final rank; a tap opens the player card in that tournament.
+- **Clubs** — two modes: "Club players" (who from the club played where, grouped by tournament) and "Club tournaments" (search by organizer and name).
+- **Link or number** — paste a chess-results link or a tournament number. chess-results links from the browser or messengers also open in the app (via "Open with" or "Share").
+
+## Following a tournament
+
+The views are built from the site's own navigation, so everything the organizer published is available:
+
+- **Info** — organizer, arbiters, venue, dates, time control, the event's sections and external links (live boards, etc.).
+- **Start list**, **Standings** (after any round), **Crosstable**.
+- **Pairings** — one card per board: colour, rating, points, result; a round selector.
+- **Team events** — "Teams", "Team matches", "Boards", "Team players".
+- **More…** — every other page of the tournament (alphabetical list, statistics, schedule, not paired, …).
+- **Player card** — points, rank, rating, performance and every game with colour and result; a "Follow" button.
+
+"Find in list" filters rows by name. The current round and an open player card refresh themselves every minute. For tournaments older than 5 days the site hides its navigation behind a "Show tournament details" button; the app presses it for you.
+
+## Notifications
+
+- ☆ adds a tournament to **Favorites**; 🔔 on its card turns on alerts for **new round pairings**.
+- "Follow" on a player card adds the player to **My players**: you get alerts for each **pairing** (opponent and colour) and **result**.
+- **Settings** has the check interval (15–240 min), a switch for each alert type and "Check now". Checks run through Android's job scheduler, so times may drift a little to save battery.
+
+## Install
+
+Download `releases/CR-Monitor-v1.0.0.apk` to the phone and open it (allow installs from that source). Android 8.0 or newer. Updates are signed with the same key and install over the old version.
+
+## How it works
+
+The app reads public chess-results.com pages (it requests the English pages for parsing; the interface language is independent). It waits between requests, at least a second in the background, to keep the load on the site low. It is not affiliated with chess-results.com.
+
+## Building
+
+No Gradle or AndroidX: `tools/apkres.py` (binary manifest and `resources.arsc`) → `kotlinc` → `d8` → `tools/zipalign.py` → `apksigner`. Run `KS_PASS=… tools/build.sh`. Page parsing (`src/kz/crmonitor/core`) has no Android dependencies and is tested on the JVM.
