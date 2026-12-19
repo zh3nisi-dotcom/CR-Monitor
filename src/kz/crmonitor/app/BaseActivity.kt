@@ -19,7 +19,10 @@ open class BaseActivity : Activity() {
     companion object {
         val pool: ExecutorService = Executors.newFixedThreadPool(3)
         val client = CrClient()
-        const val VERSION = "1.0.5"
+        const val VERSION = "1.0.6"
+        const val AUTHOR = "Zhenis Talgatuly"
+        const val EMAIL = "zh3nisi@gmail.com"
+        const val REPO = "https://github.com/zh3nisi-dotcom/cr-monitor"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

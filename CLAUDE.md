@@ -21,3 +21,7 @@ All user-facing text is kept in Russian, English and Kazakh; terminology comes o
 - `src/kz/crmonitor/app` — экраны (интерфейс строится в коде, без XML-разметки), уведомления, хранение.
 - Разбор опирается на английские страницы (`lan=1`) и на навигацию сайта; номера разделов `art=` не зашивать там, где их можно взять из навигации.
 - Нагрузка на сайт: не уменьшать паузы между запросами (`CrClient.minGapMs`).
+
+## Лицензия · License
+
+- Код под PolyForm Noncommercial 1.0.0 (`LICENSE.md`, строка `Required Notice` сверху). Сторонний код — в `LICENSES/` (Kotlin stdlib, Apache 2.0); добавляя библиотеку, добавлять её лицензию туда и строку в «О программе».

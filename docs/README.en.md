@@ -32,7 +32,7 @@ In long lists, at the top under the tournament name, there is a word search (nam
 
 ## Install
 
-Download `releases/CR-Monitor-v1.0.5.apk` to the phone and open it (allow installs from that source). Android 8.0 or newer. Updates are signed with the same key and install over the old version.
+Download `releases/CR-Monitor-v1.0.6.apk` to the phone and open it (allow installs from that source). Android 8.0 or newer. Updates are signed with the same key and install over the old version.
 
 ## How it works
 
@@ -41,3 +41,9 @@ The app reads public chess-results.com pages (it requests the English pages for 
 ## Building
 
 No Gradle or AndroidX: `tools/apkres.py` (binary manifest and `resources.arsc`) → `kotlinc` → `d8` → `tools/zipalign.py` → `apksigner`. Run `KS_PASS=… tools/build.sh`. Page parsing (`src/kz/crmonitor/core`) has no Android dependencies and is tested on the JVM.
+
+## Author and license
+
+Author: **Zhenis Talgatuly** · [zh3nisi@gmail.com](mailto:zh3nisi@gmail.com) · [github.com/zh3nisi-dotcom/cr-monitor](https://github.com/zh3nisi-dotcom/cr-monitor)
+
+Free to use for non-commercial purposes: personal, educational, clubs, federations and other non-profit organizations. Commercial use only with the author's permission. Terms: [PolyForm Noncommercial 1.0.0](../LICENSE.md). Uses the Kotlin standard library ([Apache License 2.0](../LICENSES/kotlin-stdlib/LICENSE.txt)).

@@ -35,5 +35,8 @@ One shared list of terms. Interface strings and docs translate terms only from t
 | Notification | Уведомление | Хабарлама | ✅ |
 | Compact (view) | Компактно | Ықшам | ⚠️ |
 | Back to search | К поиску | Іздеуге оралу | ⚠️ |
+| About (the app) | О программе | Бағдарлама туралы | ⚠️ |
+| Source code | Исходный код | Бастапқы код | ⚠️ |
+| Non-commercial use | Некоммерческое использование | Коммерциялық емес қолдану | ⚠️ |
 | Background check | Фоновая проверка | Фондық тексеру | ⚠️ |
 | Check every … | Проверять каждые … | Тексеру жиілігі … | ⚠️ |

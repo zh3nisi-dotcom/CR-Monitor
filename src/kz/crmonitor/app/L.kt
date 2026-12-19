@@ -138,6 +138,18 @@ object L {
         "lang_kk" to arrayOf("Қазақша", "Қазақша", "Қазақша"),
         "compact" to arrayOf("Compact", "Компактно", "Ықшам"),
         "to_search" to arrayOf("Back to search", "К поиску", "Іздеуге оралу"),
+        "about_title" to arrayOf("About", "О программе", "Бағдарлама туралы"),
+        "about_desc" to arrayOf("Follow chess-results.com tournaments on your phone: search by country, city, arbiters, clubs and players; pairings, standings and player cards; alerts for new rounds and for the players you follow.",
+            "Контроль турниров chess-results.com с телефона: поиск по стране, городу, судьям, клубам и игрокам; пары, таблицы и карточки игроков; уведомления о новых турах и об игроках, за которыми вы следите.",
+            "chess-results.com турнирлерін телефоннан бақылау: ел, қала, төрешілер, клубтар және ойыншылар бойынша іздеу; жұптар, кестелер және ойыншы карталары; жаңа турлар мен бақылаудағы ойыншылар туралы хабарламалар."),
+        "author" to arrayOf("Author", "Автор", "Авторы"),
+        "email" to arrayOf("Email", "Эл. почта", "Эл. пошта"),
+        "repo" to arrayOf("Source code", "Исходный код", "Бастапқы код"),
+        "license" to arrayOf("License", "Лицензия", "Лицензия"),
+        "license_text" to arrayOf("Free to use for non-commercial purposes: personal, educational, clubs, federations and other non-profit use. Commercial use only with the author's permission.",
+            "Бесплатно для некоммерческого использования: личного, учебного, в клубах, федерациях и других некоммерческих организациях. Коммерческое использование — только с разрешения автора.",
+            "Коммерциялық емес мақсатта тегін қолдануға болады: жеке, оқу, клубтар, федерациялар және басқа коммерциялық емес ұйымдар. Коммерциялық қолдану — тек автордың рұқсатымен."),
+        "third_party" to arrayOf("Uses the Kotlin standard library (Apache License 2.0).", "Использует стандартную библиотеку Kotlin (Apache License 2.0).", "Kotlin стандартты кітапханасын пайдаланады (Apache License 2.0)."),
         "copied" to arrayOf("Link copied", "Ссылка скопирована", "Сілтеме көшірілді")
     )
 

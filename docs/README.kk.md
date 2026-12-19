@@ -32,7 +32,7 @@
 
 ## Орнату
 
-`releases/CR-Monitor-v1.0.5.apk` файлын телефонға жүктеп, ашыңыз (осы көзден орнатуға рұқсат беріңіз). Android 8.0 немесе жаңарағы керек. Жаңартулар сол кілтпен қол қойылған және үстінен орнатылады.
+`releases/CR-Monitor-v1.0.6.apk` файлын телефонға жүктеп, ашыңыз (осы көзден орнатуға рұқсат беріңіз). Android 8.0 немесе жаңарағы керек. Жаңартулар сол кілтпен қол қойылған және үстінен орнатылады.
 
 ## Қалай жұмыс істейді
 
@@ -41,3 +41,9 @@
 ## Құрастыру
 
 Gradle және AndroidX жоқ: `tools/apkres.py` (бинарлық манифест пен `resources.arsc`) → `kotlinc` → `d8` → `tools/zipalign.py` → `apksigner`. Іске қосу: `KS_PASS=… tools/build.sh`. Беттерді талдау (`src/kz/crmonitor/core`) Android-қа тәуелді емес және JVM-де тексеріледі.
+
+## Авторы және лицензия
+
+Авторы: **Zhenis Talgatuly** · [zh3nisi@gmail.com](mailto:zh3nisi@gmail.com) · [github.com/zh3nisi-dotcom/cr-monitor](https://github.com/zh3nisi-dotcom/cr-monitor)
+
+Қолданба коммерциялық емес мақсатта тегін: жеке, оқу, клубтар, федерациялар және басқа коммерциялық емес ұйымдар үшін. Коммерциялық қолдану — тек автордың рұқсатымен. Шарттары: [PolyForm Noncommercial 1.0.0](../LICENSE.md). Kotlin стандартты кітапханасы пайдаланылады ([Apache License 2.0](../LICENSES/kotlin-stdlib/LICENSE.txt)).

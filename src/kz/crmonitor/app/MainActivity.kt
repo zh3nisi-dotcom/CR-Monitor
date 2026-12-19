@@ -609,8 +609,33 @@ class MainActivity : BaseActivity() {
         col.addView(nCard)
 
         val about = Ui.card(this)
-        about.addView(Ui.text(this, "CR Monitor $VERSION", 14f, Ui.TEXT, true))
+        about.addView(Ui.text(this, L.t("about_title"), 13f, Ui.MUTED))
+        about.addView(Ui.text(this, "CR Monitor $VERSION", 16f, Ui.TEXT, true))
+        about.addView(Ui.text(this, L.t("about_desc"), 13f, Ui.TEXT))
+        fun line(label: String, value: String, action: (() -> Unit)?) {
+            val r = Ui.col(this)
+            r.setPadding(0, Ui.dp(this, 8), 0, 0)
+            r.addView(Ui.text(this, label, 12f, Ui.MUTED))
+            val v = Ui.text(this, value, 14f, if (action != null) Ui.BLUE else Ui.TEXT)
+            if (action != null) v.setOnClickListener { action() }
+            r.addView(v)
+            about.addView(r)
+        }
+        line(L.t("author"), AUTHOR, null)
+        line(L.t("email"), EMAIL) {
+            try {
+                startActivity(android.content.Intent(android.content.Intent.ACTION_SENDTO, android.net.Uri.parse("mailto:$EMAIL"))
+                    .putExtra(android.content.Intent.EXTRA_SUBJECT, "CR Monitor $VERSION"))
+            } catch (e: Exception) { toast(EMAIL) }
+        }
+        line(L.t("repo"), REPO) { openBrowser(REPO) }
+        line(L.t("license"), L.t("license_text"), null)
+        val lic = Ui.text(this, "PolyForm Noncommercial 1.0.0 ↗", 13f, Ui.BLUE)
+        lic.setOnClickListener { openBrowser("https://polyformproject.org/licenses/noncommercial/1.0.0") }
+        about.addView(lic)
+        about.addView(Ui.divider(this).also { (it.layoutParams as LinearLayout.LayoutParams).setMargins(0, Ui.dp(this, 12), 0, Ui.dp(this, 8)) })
         about.addView(Ui.text(this, L.t("s_about"), 12.5f, Ui.DIM))
+        about.addView(Ui.text(this, L.t("third_party"), 12f, Ui.DIM))
         col.addView(about)
         return sv
     }
