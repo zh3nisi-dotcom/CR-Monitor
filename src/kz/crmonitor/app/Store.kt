@@ -61,6 +61,8 @@ object Store {
     fun setCountry(c: Context, v: String) = p(c).edit().putString("country", v).apply()
     fun tCountry(c: Context) = p(c).getString("tCountry", "-") ?: "-"
     fun setTCountry(c: Context, v: String) = p(c).edit().putString("tCountry", v).apply()
+    fun compact(c: Context) = p(c).getBoolean("compact", false)
+    fun setCompact(c: Context, v: Boolean) = p(c).edit().putBoolean("compact", v).apply()
     fun notifAsked(c: Context) = p(c).getBoolean("notifAsked", false)
     fun setNotifAsked(c: Context) = p(c).edit().putBoolean("notifAsked", true).apply()
     fun nextNotifId(c: Context): Int = synchronized(lock) {

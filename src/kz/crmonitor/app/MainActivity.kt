@@ -99,6 +99,7 @@ class MainActivity : BaseActivity() {
 
     override fun onNewIntent(intent: android.content.Intent?) {
         super.onNewIntent(intent)
+        if (intent?.hasExtra("tab") == true && ::content.isInitialized) showTab(intent.getIntExtra("tab", 0))
         handleShared(intent?.getStringExtra(android.content.Intent.EXTRA_TEXT))
     }
 

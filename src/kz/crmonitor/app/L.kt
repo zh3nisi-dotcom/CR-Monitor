@@ -135,6 +135,8 @@ object L {
         "lang_en" to arrayOf("English", "English", "English"),
         "lang_ru" to arrayOf("Русский", "Русский", "Русский"),
         "lang_kk" to arrayOf("Қазақша", "Қазақша", "Қазақша"),
+        "compact" to arrayOf("Compact", "Компактно", "Ықшам"),
+        "to_search" to arrayOf("Back to search", "К поиску", "Іздеуге оралу"),
         "copied" to arrayOf("Link copied", "Ссылка скопирована", "Сілтеме көшірілді")
     )
 

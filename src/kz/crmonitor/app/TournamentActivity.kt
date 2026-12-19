@@ -3,6 +3,12 @@ package kz.crmonitor.app
 import android.Manifest
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.Intent
+import android.content.res.ColorStateList
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
@@ -11,6 +17,7 @@ import android.text.TextUtils
 import android.text.TextWatcher
 import android.view.Gravity
 import android.view.View
+import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.HorizontalScrollView
 import android.widget.LinearLayout
@@ -40,6 +47,8 @@ class TournamentActivity : BaseActivity() {
     private lateinit var rounds: LinearLayout
     private lateinit var roundsScroll: HorizontalScrollView
     private lateinit var filterBox: EditText
+    private lateinit var filterRow: LinearLayout
+    private var compact = false
     private lateinit var status: TextView
     private lateinit var body: LinearLayout
     private lateinit var scroll: ScrollView
@@ -88,6 +97,9 @@ class TournamentActivity : BaseActivity() {
         top.setPadding(Ui.dp(this, 4), Ui.dp(this, 6), Ui.dp(this, 4), Ui.dp(this, 4))
         val back = iconButton("←") { onBackPressed() }
         top.addView(back)
+        val home = iconButton("⌕") { goToSearch() }
+        home.contentDescription = L.t("to_search")
+        top.addView(home)
         val tcol = Ui.col(this)
         titleT = Ui.title(this, L.t("loading"), 16.5f)
         titleT.maxLines = 2; titleT.ellipsize = TextUtils.TruncateAt.END
@@ -102,6 +114,30 @@ class TournamentActivity : BaseActivity() {
         top.addView(menu)
         root.addView(top)
 
+        // word search and compact switch, right under the title
+        filterRow = Ui.row(this, 10)
+        filterRow.setPadding(Ui.dp(this, 12), 0, Ui.dp(this, 12), Ui.dp(this, 8))
+        filterBox = Ui.input(this, "🔎  " + L.t("filter_rows"))
+        filterBox.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                val v = s?.toString()?.trim() ?: ""
+                if (v != filter) { filter = v; renderBody() }
+            }
+        })
+        filterRow.addView(filterBox, Ui.lp(0, Ui.WRAP, 1f))
+        compact = Store.compact(this)
+        val cb = CheckBox(this)
+        cb.text = L.t("compact")
+        cb.setTextColor(Ui.TEXT)
+        cb.textSize = 14f
+        cb.buttonTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(Ui.ACCENT, Ui.MUTED))
+        cb.isChecked = compact
+        cb.setOnCheckedChangeListener { _, v -> compact = v; Store.setCompact(this, v); renderBody() }
+        filterRow.addView(cb)
+        root.addView(filterRow)
+
         chips = Ui.row(this, 8)
         chips.setPadding(Ui.dp(this, 12), Ui.dp(this, 2), Ui.dp(this, 12), Ui.dp(this, 6))
         val cs = HorizontalScrollView(this); cs.isHorizontalScrollBarEnabled = false; cs.addView(chips)
@@ -111,19 +147,6 @@ class TournamentActivity : BaseActivity() {
         rounds.setPadding(Ui.dp(this, 12), 0, Ui.dp(this, 12), Ui.dp(this, 6))
         roundsScroll = HorizontalScrollView(this); roundsScroll.isHorizontalScrollBarEnabled = false; roundsScroll.addView(rounds)
         root.addView(roundsScroll)
-
-        filterBox = Ui.input(this, "🔎  " + L.t("filter_rows"))
-        val fl = Ui.lp(Ui.MATCH, Ui.WRAP); fl.setMargins(Ui.dp(this, 12), 0, Ui.dp(this, 12), Ui.dp(this, 6))
-        filterBox.layoutParams = fl
-        filterBox.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
-            override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
-            override fun afterTextChanged(s: Editable?) {
-                val v = s?.toString()?.trim() ?: ""
-                if (v != filter) { filter = v; renderBody() }
-            }
-        })
-        root.addView(filterBox)
 
         status = Ui.text(this, "", 13f, Ui.MUTED)
         status.setPadding(Ui.dp(this, 14), 0, Ui.dp(this, 14), Ui.dp(this, 4))
@@ -135,6 +158,12 @@ class TournamentActivity : BaseActivity() {
         scroll.addView(body)
         root.addView(scroll, Ui.lp(Ui.MATCH, 0, 1f))
         setContentView(root)
+    }
+
+    private fun goToSearch() {
+        startActivity(Intent(this, MainActivity::class.java).putExtra("tab", 0)
+            .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
+        finish()
     }
 
     private fun iconButton(s: String, onClick: () -> Unit): TextView {
@@ -335,10 +364,9 @@ class TournamentActivity : BaseActivity() {
     private fun renderBody() {
         val p = page ?: return
         body.removeAllViews()
-        if (p.notFound) { body.addView(Ui.text(this, L.t("not_found"), 15f, Ui.MUTED)); filterBox.visibility = View.GONE; return }
-        if (infoMode) { filterBox.visibility = View.GONE; renderInfo(p); return }
-        val totalRows = p.tables.sumOf { t -> t.allRows.size }
-        filterBox.visibility = if (totalRows > 12) View.VISIBLE else View.GONE
+        if (p.notFound) { body.addView(Ui.text(this, L.t("not_found"), 15f, Ui.MUTED)); filterRow.visibility = View.GONE; return }
+        if (infoMode) { filterRow.visibility = View.GONE; renderInfo(p); return }
+        filterRow.visibility = View.VISIBLE
         val followedSnrs = p.tnr?.let { Store.followedSnrs(this, it) } ?: emptySet()
         if (curArt() == 9 && p.keyValues.isNotEmpty()) renderPlayerHeader(p)
         else if (p.keyValues.isNotEmpty()) body.addView(keyValueCard(p.keyValues))
@@ -555,6 +583,7 @@ class TournamentActivity : BaseActivity() {
         val iRd = h.indexOf("rd."); val iName = h.indexOf("name"); val iRes = h.indexOf("res.")
         val iRtg = h.indexOf("rtg"); val iFed = h.indexOf("fed"); val iPts = h.indexOf("pts.")
         val iBo = h.indexOf("bo.")
+        val iClubG = h.indexOfFirst { it in clubHeaders }
         body.addView(Ui.text(this, L.t("games"), 14f, Ui.ACCENT, true))
         val box = Ui.col(this, 6)
         for (r in rows) {
@@ -569,7 +598,7 @@ class TournamentActivity : BaseActivity() {
             val opp = r.cells.getOrNull(iName)
             mid.addView(Ui.text(this, opp?.text?.ifBlank { L.t("bye") } ?: L.t("bye"), 14.5f, if (opp?.href != null) Ui.BLUE else Ui.TEXT))
             val meta = listOf(r.text(iRtg).takeIf { it != "0" } ?: "", r.text(iFed), r.text(iPts).takeIf { it.isNotBlank() }?.let { it + " " + L.t("pts") } ?: "",
-                r.text(iBo).takeIf { it.isNotBlank() }?.let { "Bo. $it" } ?: "").filter { it.isNotBlank() }.joinToString(" · ")
+                r.text(iBo).takeIf { it.isNotBlank() }?.let { "Bo. $it" } ?: "", r.text(iClubG)).filter { it.isNotBlank() }.joinToString(" · ")
             if (meta.isNotBlank()) mid.addView(Ui.text(this, meta, 11.5f, Ui.DIM))
             line.addView(mid, Ui.lp(0, Ui.WRAP, 1f))
             val res = r.text(iRes)
@@ -583,18 +612,51 @@ class TournamentActivity : BaseActivity() {
 
     // ---------------- generic table
 
+    private val clubHeaders = setOf("club/city", "club", "club/ort", "verein", "city", "club/town")
+    /** Columns hidden in compact mode: ids, national ratings, extra tie-breaks, per-round crosstable cells, flags. */
+    private val compactDrop = Regex("^(fideid|id|ident|ident-number|rtgn|rtg nat|sex|typ|gr|k|rp|w|we|w-we|\\+/-|rtg\\+/-|tb[2-9]|\\d+\\.rd|\\d+|fed|sno|bo\\.|birth|yob|pgn)$")
+
+    private fun nameWithClub(name: String, title: String?, club: String?): CharSequence {
+        val sb = SpannableStringBuilder()
+        if (!title.isNullOrBlank()) sb.append(title).append(' ')
+        sb.append(name)
+        if (!club.isNullOrBlank()) {
+            val st = sb.length
+            sb.append('\n').append(club)
+            sb.setSpan(RelativeSizeSpan(0.82f), st, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            sb.setSpan(ForegroundColorSpan(Ui.MUTED), st, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+        }
+        return sb
+    }
+
     private fun genericTable(s: Section, rows: List<Row>, followed: Set<Int>): View {
-        val hs = HorizontalScrollView(this)
+        val h = s.header
+        val hl = h.map { it.lowercase().trim() }
+        val iName = hl.indexOfFirst { it == "name" || it == "team" }
+        val iClub = if (iName >= 0) hl.indexOfFirst { it in clubHeaders } else -1
+        val iTitle = if (iName > 0 && hl[iName - 1].isEmpty() && rows.any { isTitle(it.text(iName - 1)) }) iName - 1 else -1
+        val hasRank = hl.contains("rk.")
+        var keep = h.indices.filter { i -> i != iClub && (h[i].isNotBlank() || rows.any { r -> r.cells.getOrNull(i)?.let { it.text.isNotBlank() || it.color != 0 } == true }) }
+        if (compact && h.isNotEmpty()) {
+            keep = keep.filter { i ->
+                i == iName || (hl[i].isNotEmpty() && !compactDrop.matches(hl[i]) && hl.indexOf(hl[i]) == i && !(hl[i] == "no." && hasRank))
+            }
+        }
         val table = TableLayout(this)
         table.background = Ui.round(this, Ui.SURFACE, 12f)
         table.setPadding(Ui.dp(this, 4), Ui.dp(this, 4), Ui.dp(this, 4), Ui.dp(this, 4))
-        val pad = Ui.dp(this, 7)
+        val pad = Ui.dp(this, if (compact) 5 else 7)
+        val size = if (compact) 12.5f else 13.5f
         val maxW = Ui.dp(this, 230)
-        val keep = s.header.indices.filter { i -> s.header[i].isNotBlank() || rows.any { r -> r.cells.getOrNull(i)?.let { it.text.isNotBlank() || it.color != 0 } == true } }
-        if (s.header.isNotEmpty()) {
+        if (compact) {
+            table.isShrinkAllColumns = true
+            val pos = keep.indexOf(iName)
+            if (pos >= 0) table.setColumnStretchable(pos, true)
+        }
+        if (h.isNotEmpty()) {
             val tr = TableRow(this)
             for (i in keep) {
-                val t = Ui.text(this, s.header[i], 12f, Ui.MUTED, true)
+                val t = Ui.text(this, h[i], 12f, Ui.MUTED, true)
                 t.setPadding(pad, pad, pad, pad)
                 tr.addView(t)
             }
@@ -603,30 +665,42 @@ class TournamentActivity : BaseActivity() {
         val limit = 400
         rows.take(limit).forEachIndexed { n, r ->
             val tr = TableRow(this)
-            val hl = r.cells.any { snrOf(it) in followed }
-            tr.setBackgroundColor(if (hl) Ui.HILITE else if (n % 2 == 1) Ui.SURFACE2 else 0)
-            val cols = if (s.header.isEmpty()) r.cells.indices.toList() else keep
+            val hl2 = r.cells.any { snrOf(it) in followed }
+            tr.setBackgroundColor(if (hl2) Ui.HILITE else if (n % 2 == 1) Ui.SURFACE2 else 0)
+            val cols = if (h.isEmpty()) r.cells.indices.toList() else keep
             for (i in cols) {
                 val c = r.cells.getOrNull(i)
                 val txt = c?.text ?: ""
-                val t: View = if (c != null && c.color != 0 && txt.isNotEmpty()) {
-                    val rr = Ui.row(this, 4); rr.addView(Ui.colorDot(this, c.color)); rr.addView(Ui.text(this, txt, 13.5f)); rr
-                } else Ui.text(this, txt, 13.5f, if (c?.href != null) Ui.BLUE else Ui.TEXT)
+                val t: View = when {
+                    i == iName && c != null -> {
+                        val title = if (compact && iTitle >= 0) r.text(iTitle) else null
+                        val tv = Ui.text(this, nameWithClub(txt, title, if (iClub >= 0) r.text(iClub) else null), size, if (c.href != null) Ui.BLUE else Ui.TEXT)
+                        if (!compact) tv.maxWidth = maxW
+                        tv
+                    }
+                    c != null && c.color != 0 && txt.isNotEmpty() -> {
+                        val rr = Ui.row(this, 4); rr.addView(Ui.colorDot(this, c.color)); rr.addView(Ui.text(this, txt, size)); rr
+                    }
+                    else -> {
+                        val tv = Ui.text(this, txt, size, if (c?.href != null) Ui.BLUE else Ui.TEXT)
+                        if (!compact) tv.maxWidth = maxW
+                        tv
+                    }
+                }
                 t.setPadding(pad, pad, pad, pad)
-                if (t is TextView) t.maxWidth = maxW
                 c?.href?.let { u -> t.setOnClickListener { follow(u) } }
                 tr.addView(t)
             }
             table.addView(tr)
         }
-        hs.addView(table)
+        val holder: View = if (compact) table else HorizontalScrollView(this).also { it.addView(table) }
         if (rows.size > limit) {
             val wrap = Ui.col(this, 6)
-            wrap.addView(hs)
+            wrap.addView(holder)
             wrap.addView(Ui.text(this, "… ${rows.size - limit} · " + L.t("filter_rows"), 12.5f, Ui.DIM))
             return wrap
         }
-        return hs
+        return holder
     }
 
     private fun keyValueCard(kv: List<Pair<String, String>>): View {

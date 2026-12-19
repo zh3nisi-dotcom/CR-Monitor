@@ -33,5 +33,7 @@ One shared list of terms. Interface strings and docs translate terms only from t
 | My players | Мои игроки | Менің ойыншыларым | ⚠️ |
 | Favorites | Избранное | Таңдаулылар | ⚠️ |
 | Notification | Уведомление | Хабарлама | ✅ |
+| Compact (view) | Компактно | Ықшам | ⚠️ |
+| Back to search | К поиску | Іздеуге оралу | ⚠️ |
 | Background check | Фоновая проверка | Фондық тексеру | ⚠️ |
 | Check every … | Проверять каждые … | Тексеру жиілігі … | ⚠️ |
