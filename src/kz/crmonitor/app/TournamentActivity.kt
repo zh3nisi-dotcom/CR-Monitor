@@ -366,7 +366,11 @@ class TournamentActivity : BaseActivity() {
         body.removeAllViews()
         if (p.notFound) { body.addView(Ui.text(this, L.t("not_found"), 15f, Ui.MUTED)); filterRow.visibility = View.GONE; return }
         if (infoMode) { filterRow.visibility = View.GONE; renderInfo(p); return }
-        filterRow.visibility = View.VISIBLE
+        // word search and "Compact" only for long lists, never on a player card
+        val totalRows = p.tables.sumOf { t -> t.allRows.size }
+        val longList = curArt() != 9 && totalRows > 12
+        if (!longList && filter.isNotEmpty()) { filter = ""; filterBox.setText("") }
+        filterRow.visibility = if (longList) View.VISIBLE else View.GONE
         val followedSnrs = p.tnr?.let { Store.followedSnrs(this, it) } ?: emptySet()
         if (curArt() == 9 && p.keyValues.isNotEmpty()) renderPlayerHeader(p)
         else if (p.keyValues.isNotEmpty()) body.addView(keyValueCard(p.keyValues))

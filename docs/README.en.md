@@ -22,7 +22,7 @@ The views are built from the site's own navigation, so everything the organizer 
 - **More…** — every other page of the tournament (alphabetical list, statistics, schedule, not paired, …).
 - **Player card** — points, rank, rating, performance and every game with colour and result; a "Follow" button.
 
-At the top, under the tournament name, there is a word search (name, club, city) and a "Compact" switch: the table fits the screen width with no sideways scrolling, and extra columns (IDs, national rating, extra tie-breaks, crosstable rounds) are hidden. The club is shown as a second line under the player's name. The ⌕ button goes back to search. The current round and an open player card refresh themselves every minute. For tournaments older than 5 days the site hides its navigation behind a "Show tournament details" button; the app presses it for you.
+In long lists, at the top under the tournament name, there is a word search (name, club, city) and a "Compact" switch: the table fits the screen width with no sideways scrolling, and extra columns (IDs, national rating, extra tie-breaks, crosstable rounds) are hidden. The club is shown as a second line under the player's name. The ⌕ button goes back to search. The current round and an open player card refresh themselves every minute. For tournaments older than 5 days the site hides its navigation behind a "Show tournament details" button; the app presses it for you.
 
 ## Notifications
 
@@ -32,7 +32,7 @@ At the top, under the tournament name, there is a word search (name, club, city)
 
 ## Install
 
-Download `releases/CR-Monitor-v1.0.3.apk` to the phone and open it (allow installs from that source). Android 8.0 or newer. Updates are signed with the same key and install over the old version.
+Download `releases/CR-Monitor-v1.0.4.apk` to the phone and open it (allow installs from that source). Android 8.0 or newer. Updates are signed with the same key and install over the old version.
 
 ## How it works
 
