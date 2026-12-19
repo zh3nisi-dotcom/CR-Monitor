@@ -48,6 +48,7 @@ object L {
         "less" to arrayOf("Fewer filters", "Меньше фильтров", "Сүзгілерді азайту"),
         "search" to arrayOf("Search", "Найти", "Іздеу"),
         "p_last" to arrayOf("Last name", "Фамилия", "Тегі"),
+        "p_last_hint" to arrayOf("Several spellings separated by commas: Абдумалик, Abdumalik", "Несколько вариантов через запятую: Абдумалик, Abdumalik", "Бірнеше нұсқа үтір арқылы: Абдумалик, Abdumalik"),
         "p_first" to arrayOf("First name", "Имя", "Аты"),
         "p_fide" to arrayOf("FIDE ID", "FIDE ID", "FIDE ID"),
         "p_club" to arrayOf("Club", "Клуб", "Клуб"),

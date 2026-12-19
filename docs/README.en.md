@@ -7,7 +7,7 @@ An app for following tournaments on [chess-results.com](https://chess-results.co
 ## Search
 
 - **Tournaments** — by name, country, city, chief arbiter, arbiter, organizer, director, time control, system and period. "Filter results" also narrows what was found by a word (a club name, for example).
-- **Players** — by last name, first name, FIDE ID, country and club. Results are grouped per player with their tournaments and final rank; a tap opens the player card in that tournament.
+- **Players** — by last name (several spellings separated by commas, e.g. `Абдумалик, Abdumalik`; results are merged), first name, FIDE ID, country and club. Results are grouped per player with their tournaments and final rank; a tap opens the player card in that tournament.
 - **Clubs** — two modes: "Club players" (who from the club played where, grouped by tournament) and "Club tournaments" (search by organizer and name).
 - **Link or number** — paste a chess-results link or a tournament number. chess-results links from the browser or messengers also open in the app (via "Open with" or "Share").
 
@@ -32,7 +32,7 @@ In long lists, at the top under the tournament name, there is a word search (nam
 
 ## Install
 
-Download `releases/CR-Monitor-v1.0.4.apk` to the phone and open it (allow installs from that source). Android 8.0 or newer. Updates are signed with the same key and install over the old version.
+Download `releases/CR-Monitor-v1.0.5.apk` to the phone and open it (allow installs from that source). Android 8.0 or newer. Updates are signed with the same key and install over the old version.
 
 ## How it works
 

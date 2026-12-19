@@ -343,6 +343,7 @@ class MainActivity : BaseActivity() {
 
     private fun playerForm(form: LinearLayout) {
         form.addView(bind(Ui.input(this, L.t("p_last"), pq.lastName)) { pq.lastName = it })
+        form.addView(Ui.text(this, L.t("p_last_hint"), 12f, Ui.DIM))
         form.addView(bind(Ui.input(this, L.t("p_first"), pq.firstName)) { pq.firstName = it })
         form.addView(bind(Ui.input(this, L.t("p_fide"), pq.fideId, numeric = true)) { pq.fideId = it })
         form.addView(countrySpinner(pq.country.ifBlank { "-" }, true) { pq.country = if (it == "-") "" else it })
@@ -350,12 +351,21 @@ class MainActivity : BaseActivity() {
         form.addView(Ui.button(this, L.t("search")) { runPlayerSearch() })
     }
 
+    /** Surname spellings typed as "Абдумалик, Abdumalik" (comma, semicolon or slash). */
+    private fun surnameVariants(s: String): List<String> =
+        s.split(',', ';', '/').map { it.trim() }.filter { it.isNotEmpty() }.distinctBy { it.lowercase() }.take(6)
+
     private fun runPlayerSearch() {
         hideKeyboard()
-        if (pq.lastName.isBlank() && pq.fideId.isBlank() && pq.country.isBlank()) { toast(L.t("p_need")); return }
+        val variants = surnameVariants(pq.lastName)
+        if (variants.isEmpty() && pq.fideId.isBlank() && pq.country.isBlank()) { toast(L.t("p_need")); return }
         val q = pq.copy()
         loading()
-        async({ client.searchPlayers(q) }) { hits, err ->
+        async({
+            if (variants.size <= 1) client.searchPlayers(q.copy(lastName = variants.firstOrNull() ?: ""))
+            else variants.flatMap { v -> client.searchPlayers(q.copy(lastName = v)) }
+                .distinctBy { it.playerUrl ?: (it.name + "|" + it.tournament + "|" + it.endDate) }
+        }) { hits, err ->
             if (err != null || hits == null) { showError(err) { runPlayerSearch() }; return@async }
             showPlayerHits(hits)
         }
