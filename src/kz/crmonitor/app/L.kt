@@ -6,7 +6,7 @@ object L {
 
     private val S: Map<String, Array<String>> = mapOf(
         // key            EN                                  RU                                      KK
-        "app" to arrayOf("CR Monitor", "CR Monitor", "CR Monitor"),
+        "app" to arrayOf("ChessPing", "ChessPing", "ChessPing"),
         "tab_search" to arrayOf("Search", "Поиск", "Іздеу"),
         "tab_fav" to arrayOf("Favorites", "Избранное", "Таңдаулылар"),
         "tab_players" to arrayOf("My players", "Мои игроки", "Менің ойыншыларым"),

@@ -1,4 +1,4 @@
-# CR Monitor — турниры chess-results.com на Android
+# ChessPing — турниры chess-results.com на Android
 
 [English](README.en.md) · [Русский](README.ru.md) · [Қазақша](README.kk.md) · [Глоссарий](GLOSSARY.md)
 
@@ -38,10 +38,10 @@
 
 `1A:9F:63:C5:6D:37:EE:0C:9C:52:DF:B1:C7:4E:46:5C:78:72:B4:F3:15:67:8E:94:BA:82:8E:27:88:EB:6B:57`
 
-Команда: `apksigner verify --print-certs CR-Monitor-v1.0.7.apk`
+Команда: `apksigner verify --print-certs ChessPing-v1.1.0.apk`
 
 
-Скачайте `releases/CR-Monitor-v1.0.7.apk` на телефон и откройте его (разрешите установку из этого источника). Нужен Android 8.0 или новее. Обновления подписаны тем же ключом и ставятся поверх.
+Скачайте `releases/ChessPing-v1.1.0.apk` на телефон и откройте его (разрешите установку из этого источника). Нужен Android 8.0 или новее. Обновления подписаны тем же ключом и ставятся поверх.
 
 ## Как это работает
 

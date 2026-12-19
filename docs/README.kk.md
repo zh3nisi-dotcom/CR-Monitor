@@ -1,4 +1,4 @@
-# CR Monitor — chess-results.com турнирлері Android-та
+# ChessPing — chess-results.com турнирлері Android-та
 
 [English](README.en.md) · [Русский](README.ru.md) · [Қазақша](README.kk.md) · [Сөздік](GLOSSARY.md)
 
@@ -38,10 +38,10 @@ APK файлын **тек** [github.com/zh3nisi-dotcom/cr-monitor](https://githu
 
 `1A:9F:63:C5:6D:37:EE:0C:9C:52:DF:B1:C7:4E:46:5C:78:72:B4:F3:15:67:8E:94:BA:82:8E:27:88:EB:6B:57`
 
-Команда: `apksigner verify --print-certs CR-Monitor-v1.0.7.apk`
+Команда: `apksigner verify --print-certs ChessPing-v1.1.0.apk`
 
 
-`releases/CR-Monitor-v1.0.7.apk` файлын телефонға жүктеп, ашыңыз (осы көзден орнатуға рұқсат беріңіз). Android 8.0 немесе жаңарағы керек. Жаңартулар сол кілтпен қол қойылған және үстінен орнатылады.
+`releases/ChessPing-v1.1.0.apk` файлын телефонға жүктеп, ашыңыз (осы көзден орнатуға рұқсат беріңіз). Android 8.0 немесе жаңарағы керек. Жаңартулар сол кілтпен қол қойылған және үстінен орнатылады.
 
 ## Қалай жұмыс істейді
 

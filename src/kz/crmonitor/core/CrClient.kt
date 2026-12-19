@@ -7,7 +7,7 @@ import java.net.URL
 import java.net.URLEncoder
 
 /** HTTP access to chess-results.com. Blocking: call from a background thread. */
-class CrClient(private val userAgent: String = "Mozilla/5.0 (Linux; Android) CRMonitor/1.0") {
+class CrClient(private val userAgent: String = "Mozilla/5.0 (Linux; Android) ChessPing/1.0") {
     private val cookies = LinkedHashMap<String, String>()
     @Volatile private var lastRequest = 0L
     /** Minimum gap between requests, to stay polite to the server. */

@@ -24,7 +24,7 @@ class App : Application() {
         fun saveCrash(c: Context, e: Throwable, where: String) {
             val sw = StringWriter()
             e.printStackTrace(PrintWriter(sw))
-            val head = "CR Monitor ${BaseActivity.VERSION} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL} · $where\n\n"
+            val head = "ChessPing ${BaseActivity.VERSION} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL} · $where\n\n"
             crashFile(c).writeText(head + sw.toString())
         }
 

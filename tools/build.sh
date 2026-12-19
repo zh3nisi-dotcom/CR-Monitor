@@ -32,7 +32,7 @@ echo "4. package"
 python3 "$ROOT/tools/zipalign.py" "$B/unsigned.apk" "$B/aligned.apk"
 
 echo "5. sign"
-OUT=$ROOT/releases/CR-Monitor-v$VERSION.apk
+OUT=$ROOT/releases/ChessPing-v$VERSION.apk
 mkdir -p "$ROOT/releases"
 java -jar "$APKSIGNER" sign --v4-signing-enabled false --ks "$KEYSTORE" --ks-pass env:KS_PASS --key-pass env:KS_PASS --out "$OUT" "$B/aligned.apk" 2>&1 | grep -v "Picked up" || true
 java -jar "$APKSIGNER" verify --verbose "$OUT" 2>&1 | grep -v "Picked up" | head -6

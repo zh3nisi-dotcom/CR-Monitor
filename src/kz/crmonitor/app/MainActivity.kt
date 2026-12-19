@@ -54,7 +54,7 @@ class MainActivity : BaseActivity() {
         val sv = ScrollView(this)
         val col = Ui.col(this, 12)
         col.setPadding(Ui.dp(this, 16), Ui.dp(this, 20), Ui.dp(this, 16), Ui.dp(this, 24))
-        col.addView(Ui.title(this, "CR Monitor — error / ошибка", 18f))
+        col.addView(Ui.title(this, "ChessPing — error / ошибка", 18f))
         col.addView(Ui.text(this, "The app crashed last time. Copy this text and send it to the developer.\nПриложение упало. Скопируйте текст и отправьте разработчику.", 13.5f, Ui.MUTED))
         val r = Ui.row(this, 10)
         r.addView(Ui.button(this, "Copy / Копировать") {
@@ -614,7 +614,7 @@ class MainActivity : BaseActivity() {
 
         val about = Ui.card(this)
         about.addView(Ui.text(this, L.t("about_title"), 13f, Ui.MUTED))
-        about.addView(Ui.text(this, "CR Monitor $VERSION", 16f, Ui.TEXT, true))
+        about.addView(Ui.text(this, "ChessPing $VERSION", 16f, Ui.TEXT, true))
         about.addView(Ui.text(this, L.t("about_desc"), 13f, Ui.TEXT))
         fun line(label: String, value: String, action: (() -> Unit)?) {
             val r = Ui.col(this)
@@ -629,7 +629,7 @@ class MainActivity : BaseActivity() {
         line(L.t("email"), EMAIL) {
             try {
                 startActivity(android.content.Intent(android.content.Intent.ACTION_SENDTO, android.net.Uri.parse("mailto:$EMAIL"))
-                    .putExtra(android.content.Intent.EXTRA_SUBJECT, "CR Monitor $VERSION"))
+                    .putExtra(android.content.Intent.EXTRA_SUBJECT, "ChessPing $VERSION"))
             } catch (e: Exception) { toast(EMAIL) }
         }
         line(L.t("repo"), REPO) { openBrowser(REPO) }

@@ -7,6 +7,7 @@ One shared list of terms. Interface strings and docs translate terms only from t
 
 | EN | RU | KK | Статус |
 |---|---|---|---|
+| ChessPing (app name, not translated) | ChessPing | ChessPing | ✅ |
 | Tournament | Турнир | Турнир | ✅ |
 | Round | Тур | Тур | ✅ |
 | Pairings | Пары, жеребьёвка | Жұптар, жеребе | ⚠️ |
