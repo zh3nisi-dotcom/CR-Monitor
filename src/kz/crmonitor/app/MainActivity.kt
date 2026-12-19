@@ -95,6 +95,7 @@ class MainActivity : BaseActivity() {
         try { Monitor.ensureChannel(this); Monitor.schedule(this) } catch (e: Throwable) { App.saveCrash(this, e, "Monitor.schedule (non-fatal)") }
         showTab(tab)
         handleShared(intent?.getStringExtra(android.content.Intent.EXTRA_TEXT))
+        async({ Updates.check(applicationContext, client) }) { l, _ -> if (l != null && tab == 3) showTab(3) }
     }
 
     override fun onNewIntent(intent: android.content.Intent?) {
@@ -584,8 +585,9 @@ class MainActivity : BaseActivity() {
         val nCard = Ui.card(this)
         nCard.addView(Ui.switchRow(this, L.t("s_bg"), Store.bg(this)) { Store.setBg(this, it); Monitor.schedule(this); if (it) askNotificationPermission() })
         nCard.addView(Ui.text(this, L.t("s_bg_hint"), 12.5f, Ui.DIM))
+        nCard.addView(Ui.text(this, L.t("notif_disclaimer"), 12f, Ui.AMBER))
         nCard.addView(Ui.divider(this).also { (it.layoutParams as LinearLayout.LayoutParams).setMargins(0, Ui.dp(this, 10), 0, Ui.dp(this, 6)) })
-        val intervals = listOf(15, 30, 60, 120, 240)
+        val intervals = listOf(60, 120, 240, 360)
         val ir = Ui.row(this, 10)
         ir.addView(Ui.text(this, L.t("s_interval"), 15f), Ui.lp(0, Ui.WRAP, 1f))
         ir.addView(Ui.spinner(this, intervals.map { L.f("min", it) }, intervals.indexOf(Store.interval(this)).coerceAtLeast(0)) {
@@ -607,6 +609,8 @@ class MainActivity : BaseActivity() {
         val bl = Ui.lp(Ui.MATCH, Ui.WRAP); bl.topMargin = Ui.dp(this, 10)
         nCard.addView(btn, bl)
         col.addView(nCard)
+
+        col.addView(updateCard())
 
         val about = Ui.card(this)
         about.addView(Ui.text(this, L.t("about_title"), 13f, Ui.MUTED))
@@ -630,6 +634,7 @@ class MainActivity : BaseActivity() {
         }
         line(L.t("repo"), REPO) { openBrowser(REPO) }
         line(L.t("license"), L.t("license_text"), null)
+        about.addView(Ui.text(this, L.t("notif_disclaimer"), 12f, Ui.DIM))
         val lic = Ui.text(this, "PolyForm Noncommercial 1.0.0 ↗", 13f, Ui.BLUE)
         lic.setOnClickListener { openBrowser("https://polyformproject.org/licenses/noncommercial/1.0.0") }
         about.addView(lic)
@@ -638,6 +643,32 @@ class MainActivity : BaseActivity() {
         about.addView(Ui.text(this, L.t("third_party"), 12f, Ui.DIM))
         col.addView(about)
         return sv
+    }
+
+    private fun updateCard(): View {
+        val card = Ui.card(this)
+        val newer = Updates.known(this)
+        val status = Ui.text(this, if (newer != null) L.f("upd_title", newer.version) else L.f("upd_current", VERSION), 14f, if (newer != null) Ui.AMBER else Ui.TEXT, newer != null)
+        card.addView(status)
+        val row = Ui.row(this, 10); row.setPadding(0, Ui.dp(this, 8), 0, 0)
+        if (newer != null) {
+            row.addView(Ui.button(this, L.t("upd_download")) { openBrowser(newer.apk) })
+            row.addView(Ui.button(this, L.t("upd_page"), false) { openBrowser(newer.page) })
+        } else {
+            row.addView(Ui.button(this, L.t("upd_check"), false) {
+                status.text = L.t("s_checking")
+                async({ Updates.check(applicationContext, client, force = true) }) { l, err ->
+                    when {
+                        err != null -> status.text = errText(err)
+                        l != null -> showTab(3)
+                        else -> status.text = L.f("upd_current", VERSION)
+                    }
+                }
+            })
+        }
+        card.addView(row)
+        card.addView(Ui.text(this, L.t("upd_hint"), 12f, Ui.DIM))
+        return card
     }
 
     private fun lastCheckText(): String {

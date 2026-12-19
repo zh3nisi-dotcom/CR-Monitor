@@ -33,12 +33,14 @@ object Monitor {
     fun schedule(c: Context) {
         val js = c.getSystemService(JobScheduler::class.java)
         if (!Store.bg(c)) { js.cancel(JOB_ID); return }
-        val minutes = Store.interval(c).coerceAtLeast(15)
+        val minutes = Store.interval(c)
+        val period = minutes * 60_000L
+        val flex = period / 2   // lets Android spread runs of many phones over half the interval
         val existing = js.getPendingJob(JOB_ID)
-        if (existing != null && existing.intervalMillis == minutes * 60_000L) return
+        if (existing != null && existing.intervalMillis == period && existing.flexMillis == flex) return
         val job = JobInfo.Builder(JOB_ID, ComponentName(c, MonitorJob::class.java))
             .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-            .setPeriodic(minutes * 60_000L)
+            .setPeriodic(period, flex)
             .setPersisted(true)
             .build()
         js.schedule(job)
@@ -85,8 +87,8 @@ object Monitor {
     fun check(c: Context, notify: Boolean): Int = synchronized(runLock) {
         L.lang = Store.lang(c)
         ensureChannel(c)
-        val client = CrClient()
-        client.minGapMs = 1200
+        val client = CrClient(BaseActivity.userAgent())
+        client.minGapMs = 1500
         var events = 0
 
         // favorites: new round pairings
@@ -145,6 +147,16 @@ object Monitor {
             val byKey = players.associateBy { it.key }
             Store.saveFollowed(c, latest.map { byKey[it.key] ?: it })
         }
+        // new app version: one notification per version, checked at most once a day
+        try {
+            val l = Updates.check(c, client)
+            if (l != null && notify && Store.notifiedVersion(c) != l.version) {
+                Store.setNotifiedVersion(c, l.version)
+                events++
+                val open = Intent(Intent.ACTION_VIEW, android.net.Uri.parse(l.page)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                notify(c, L.f("upd_title", l.version), L.t("upd_text"), open)
+            }
+        } catch (e: Exception) { }
         Store.setLastCheck(c, System.currentTimeMillis())
         events
     }

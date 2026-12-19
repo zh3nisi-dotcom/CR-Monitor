@@ -150,6 +150,18 @@ object L {
             "Бесплатно для некоммерческого использования: личного, учебного, в клубах, федерациях и других некоммерческих организациях. Коммерческое использование — только с разрешения автора.",
             "Коммерциялық емес мақсатта тегін қолдануға болады: жеке, оқу, клубтар, федерациялар және басқа коммерциялық емес ұйымдар. Коммерциялық қолдану — тек автордың рұқсатымен."),
         "third_party" to arrayOf("Uses the Kotlin standard library (Apache License 2.0).", "Использует стандартную библиотеку Kotlin (Apache License 2.0).", "Kotlin стандартты кітапханасын пайдаланады (Apache License 2.0)."),
+        "notif_disclaimer" to arrayOf("Alerts are not guaranteed: Android may delay or skip background checks (battery saving). Check the schedule yourself before a round.",
+            "Уведомления не гарантированы: Android может откладывать или пропускать фоновые проверки (экономия батареи). Перед туром проверяйте расписание сами.",
+            "Хабарламаларға кепілдік жоқ: Android фондық тексерулерді кейінге қалдыруы немесе өткізіп жіберуі мүмкін (батареяны үнемдеу). Тур алдында кестені өзіңіз тексеріңіз."),
+        "upd_title" to arrayOf("New version %s is available", "Доступна новая версия %s", "Жаңа %s нұсқасы қолжетімді"),
+        "upd_text" to arrayOf("Download it from the app's GitHub page.", "Скачайте её со страницы приложения на GitHub.", "Оны қолданбаның GitHub бетінен жүктеңіз."),
+        "upd_current" to arrayOf("Version %s — up to date", "Версия %s — актуальная", "%s нұсқасы — өзекті"),
+        "upd_check" to arrayOf("Check for updates", "Проверить обновления", "Жаңартуларды тексеру"),
+        "upd_download" to arrayOf("Download APK", "Скачать APK", "APK жүктеу"),
+        "upd_page" to arrayOf("Release page", "Страница", "Бет"),
+        "upd_hint" to arrayOf("Download updates only from the GitHub page of the app: copies from elsewhere may be modified.",
+            "Скачивайте обновления только со страницы приложения на GitHub: копии из других мест могут быть изменены.",
+            "Жаңартуларды тек қолданбаның GitHub бетінен жүктеңіз: басқа жерден алынған көшірмелер өзгертілген болуы мүмкін."),
         "copied" to arrayOf("Link copied", "Ссылка скопирована", "Сілтеме көшірілді")
     )
 

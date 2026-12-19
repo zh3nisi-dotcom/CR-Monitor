@@ -28,11 +28,20 @@ In long lists, at the top under the tournament name, there is a word search (nam
 
 - ☆ adds a tournament to **Favorites**; 🔔 on its card turns on alerts for **new round pairings**.
 - "Follow" on a player card adds the player to **My players**: you get alerts for each **pairing** (opponent and colour) and **result**.
-- **Settings** has the check interval (15–240 min), a switch for each alert type and "Check now". Checks run through Android's job scheduler, so times may drift a little to save battery.
+- **Settings** has the check interval (60–360 min; no more than once an hour, to keep the load on the site low), a switch for each alert type and "Check now". Checks run through Android's job scheduler, so times may drift to save battery. **Alerts are not guaranteed** — check the schedule yourself before a round.
 
 ## Install
 
-Download `releases/CR-Monitor-v1.0.6.apk` to the phone and open it (allow installs from that source). Android 8.0 or newer. Updates are signed with the same key and install over the old version.
+Download the APK **only** from [github.com/zh3nisi-dotcom/cr-monitor](https://github.com/zh3nisi-dotcom/cr-monitor): copies from elsewhere may be modified. The app tells you about new versions itself (once a day it reads `version.json` in the repository).
+
+You can verify the APK by its signing-key fingerprint (SHA-256), the same for every version:
+
+`1A:9F:63:C5:6D:37:EE:0C:9C:52:DF:B1:C7:4E:46:5C:78:72:B4:F3:15:67:8E:94:BA:82:8E:27:88:EB:6B:57`
+
+Command: `apksigner verify --print-certs CR-Monitor-v1.0.7.apk`
+
+
+Download `releases/CR-Monitor-v1.0.7.apk` to the phone and open it (allow installs from that source). Android 8.0 or newer. Updates are signed with the same key and install over the old version.
 
 ## How it works
 

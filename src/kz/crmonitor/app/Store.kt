@@ -49,7 +49,8 @@ object Store {
     fun setLang(c: Context, v: String) = p(c).edit().putString("lang", v).apply()
     fun bg(c: Context) = p(c).getBoolean("bg", true)
     fun setBg(c: Context, v: Boolean) = p(c).edit().putBoolean("bg", v).apply()
-    fun interval(c: Context) = p(c).getInt("interval", 30)
+    /** Minutes between background checks; at least 60 to keep the load on chess-results.com low. */
+    fun interval(c: Context) = p(c).getInt("interval", 60).coerceAtLeast(60)
     fun setInterval(c: Context, v: Int) = p(c).edit().putInt("interval", v).apply()
     fun nPairings(c: Context) = p(c).getBoolean("nPair", true)
     fun setNPairings(c: Context, v: Boolean) = p(c).edit().putBoolean("nPair", v).apply()
@@ -61,6 +62,13 @@ object Store {
     fun setCountry(c: Context, v: String) = p(c).edit().putString("country", v).apply()
     fun tCountry(c: Context) = p(c).getString("tCountry", "-") ?: "-"
     fun setTCountry(c: Context, v: String) = p(c).edit().putString("tCountry", v).apply()
+    fun latestVersion(c: Context): String? = p(c).getString("latestVer", null)
+    fun latestApk(c: Context): String? = p(c).getString("latestApk", null)
+    fun setLatest(c: Context, v: String, apk: String) = p(c).edit().putString("latestVer", v).putString("latestApk", apk).apply()
+    fun lastUpdateCheck(c: Context) = p(c).getLong("lastUpd", 0)
+    fun setLastUpdateCheck(c: Context, v: Long) = p(c).edit().putLong("lastUpd", v).apply()
+    fun notifiedVersion(c: Context): String? = p(c).getString("notifiedVer", null)
+    fun setNotifiedVersion(c: Context, v: String) = p(c).edit().putString("notifiedVer", v).apply()
     fun compact(c: Context) = p(c).getBoolean("compact", false)
     fun setCompact(c: Context, v: Boolean) = p(c).edit().putBoolean("compact", v).apply()
     fun notifAsked(c: Context) = p(c).getBoolean("notifAsked", false)

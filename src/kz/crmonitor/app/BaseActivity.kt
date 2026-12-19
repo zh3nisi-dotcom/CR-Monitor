@@ -18,11 +18,13 @@ open class BaseActivity : Activity() {
 
     companion object {
         val pool: ExecutorService = Executors.newFixedThreadPool(3)
-        val client = CrClient()
-        const val VERSION = "1.0.6"
+        val client = CrClient(userAgent())
+        const val VERSION = "1.0.7"
         const val AUTHOR = "Zhenis Talgatuly"
         const val EMAIL = "zh3nisi@gmail.com"
         const val REPO = "https://github.com/zh3nisi-dotcom/cr-monitor"
+        /** Identifies the app and how to reach its author in every request. */
+        fun userAgent() = "Mozilla/5.0 (Linux; Android) CRMonitor/$VERSION (+$REPO; $EMAIL)"
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
