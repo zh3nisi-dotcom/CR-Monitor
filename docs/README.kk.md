@@ -42,7 +42,7 @@ APK файлын **тек** [github.com/zh3nisi-dotcom/cr-monitor](https://githu
 Команда: `apksigner verify --print-certs ChessPing-v1.1.2.apk`
 
 
-`releases/ChessPing-v1.1.2.apk` файлын телефонға жүктеп, ашыңыз (осы көзден орнатуға рұқсат беріңіз). Android 8.0 немесе жаңарағы керек. Жаңартулар сол кілтпен қол қойылған және үстінен орнатылады.
+Соңғы нұсқаның APK файлын [Releases](https://github.com/zh3nisi-dotcom/cr-monitor/releases/latest) бетінен телефонға жүктеп, ашыңыз (осы көзден орнатуға рұқсат беріңіз). Android 8.0 немесе жаңарағы керек. Жаңартулар сол кілтпен қол қойылған және үстінен орнатылады.
 
 ## Қалай жұмыс істейді
 

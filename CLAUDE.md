@@ -12,7 +12,8 @@ All user-facing text is kept in Russian, English and Kazakh; terminology comes o
 ## Версии · Versions
 
 - Номер версии меняется в `AndroidManifest.xml` (`versionCode` +1, `versionName`), `BaseActivity.VERSION` и переменной `VERSION` при запуске `tools/build.sh`.
-- При выпуске обновить `version.json` (версия и ссылка на APK) — по нему приложения узнают о новой версии.
+- При выпуске обновить `version.json` (версия; `apk` — ссылка на файл релиза `releases/download/vX.Y.Z/ChessPing-vX.Y.Z.apk`) — по нему приложения узнают о новой версии.
+- Выпуск: закоммитить APK в `releases/`, затем поставить и отправить метку `vX.Y.Z` (`git tag vX.Y.Z && git push origin vX.Y.Z`). GitHub Actions (`.github/workflows/release.yml`) сам создаст релиз с APK и текстом из CHANGELOG. Скачивания считаются только у файлов релизов.
 - APK кладётся в `releases/` с именем `ChessPing-vX.Y.Z.apk`.
 - Ключ подписи в репозиторий **не** добавлять (`*.keystore` в `.gitignore`).
 

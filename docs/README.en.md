@@ -42,7 +42,7 @@ You can verify the APK by its signing-key fingerprint (SHA-256), the same for ev
 Command: `apksigner verify --print-certs ChessPing-v1.1.2.apk`
 
 
-Download `releases/ChessPing-v1.1.2.apk` to the phone and open it (allow installs from that source). Android 8.0 or newer. Updates are signed with the same key and install over the old version.
+Download the latest APK from [Releases](https://github.com/zh3nisi-dotcom/cr-monitor/releases/latest) to the phone and open it (allow installs from that source). Android 8.0 or newer. Updates are signed with the same key and install over the old version.
 
 ## How it works
 
