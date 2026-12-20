@@ -671,6 +671,7 @@ class MainActivity : BaseActivity() {
                 status.text = L.t("s_checking")
                 async({ Updates.check(applicationContext, client, force = true) }) { l, err ->
                     when {
+                        err is Updates.Unavailable -> status.text = L.t("upd_unavailable")
                         err != null -> status.text = errText(err)
                         l != null -> showTab(3)
                         else -> status.text = L.f("upd_current", VERSION)

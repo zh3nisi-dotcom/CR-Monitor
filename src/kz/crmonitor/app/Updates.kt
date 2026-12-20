@@ -11,6 +11,9 @@ object Updates {
 
     class Latest(val version: String, val apk: String, val page: String)
 
+    /** The version file can't be read: the repository is private or the file is missing (HTTP 404). */
+    class Unavailable : Exception("updates unavailable")
+
     /** Compares dotted versions: positive if a > b. */
     fun compare(a: String, b: String): Int {
         val x = a.trim().trimStart('v').split('.').map { it.toIntOrNull() ?: 0 }
@@ -23,7 +26,9 @@ object Updates {
     }
 
     fun fetch(client: CrClient): Latest {
-        val r = client.request(VERSION_URL)
+        val r = try { client.request(VERSION_URL) } catch (e: java.io.IOException) {
+            if (e.message?.contains("404") == true || e.message?.contains("403") == true) throw Unavailable() else throw e
+        }
         val o = JSONObject(r.body)
         return Latest(o.getString("version"), o.optString("apk", BaseActivity.REPO), o.optString("page", BaseActivity.REPO))
     }
