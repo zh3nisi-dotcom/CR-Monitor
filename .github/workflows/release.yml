@@ -29,5 +29,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # a release made by hand in the web interface also pushes the tag: then there is nothing to do
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            echo "Release ${GITHUB_REF_NAME} already exists"
+            exit 0
+          fi
           gh release create "${GITHUB_REF_NAME}" "${{ steps.prep.outputs.apk }}" \
             --title "ChessPing ${GITHUB_REF_NAME}" --notes-file notes.md --latest
